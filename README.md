@@ -1,14 +1,16 @@
 # Model Claim Replay
 
-**Audit AI benchmark claims. Replay the evidence.**
+Check which parts of a published AI benchmark result you can reproduce. Trace the source data, inspect excluded tasks and recompute scores from disclosed answers.
 
-[![Tests](https://github.com/fraware/model-claim-replay/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fraware/model-claim-replay/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-555555)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
+[Explore GraphWalks](https://fraware.github.io/model-claim-replay/graphwalks.html#provider) · [Check a bundle’s file digests](https://fraware.github.io/model-claim-replay/check.html) · [Documentation](docs/README.md)
 
-[Live explorer](https://fraware.github.io/model-claim-replay/) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+## Would the public GraphWalks prompts fit?
 
-Model Claim Replay connects a specific published AI evaluation claim to its source data, execution protocol, task-level results and reproducible scoring. It records what was measured, what was excluded, what the experiment cost to reserve, and where comparison with a publisher's result is blocked.
+**100 of 200 prompts exceeded Gemini 4 Neon’s reported input limit of 1,048,576 tokens.** We counted tokens for each prompt in the pinned public BFS candidate set using Google’s token-count endpoint. This check generated no answers.
+
+Google’s evaluation cohort is unpublished. The counts describe the public candidate set and leave the reported 95.2% F1 score unresolved.
+
+[![GraphWalks candidate input-token ranges, measured with Gemini 4 Neon](website/graphwalks-input-feasibility.svg)](https://fraware.github.io/model-claim-replay/graphwalks.html)
 
 ## Run your first evidence replay
 
@@ -23,7 +25,9 @@ Open `.runs/demo/report.html` in your browser. The three-task demo imports fixed
 
 The output directory must be new. For a second run use `claim-replay demo --out .runs/another-demo`.
 
-## Real evidence
+## GraphWalks experiments
+
+[Open the live explorer](https://fraware.github.io/model-claim-replay/)
 
 Our first investigation examines the public [GraphWalks](https://huggingface.co/datasets/openai/graphwalks) BFS candidate dataset in the context of Google's reported Gemini 4 Neon result.
 
@@ -33,8 +37,6 @@ Our first investigation examines the public [GraphWalks](https://huggingface.co/
 | [OpenAI campaign](docs/OPENAI_CAMPAIGN.md#observed-results) | 8/16 graded, 8 context-blocked; recorded mean F1 0.875 on graded tasks. |
 | [GPT-6.2 Sol generation](https://fraware.github.io/model-claim-replay/graphwalks.html#openai-result) | One original task, F1 = 1.0; 255,598 input tokens, 572 output tokens. |
 | [Deterministic BFS control](docs/GRAPHWALKS_CONTROL.md) | 200/200 tasks scored F1 = 1.0 using graph traversal, with zero model calls. |
-
-[![GraphWalks candidate input-token ranges, measured with Gemini 4 Neon](website/graphwalks-input-feasibility.svg)](https://fraware.github.io/model-claim-replay/graphwalks.html)
 
 The GPT-6.2 Sol result has an [original execution archive](evidence/graphwalks/openai-first-generation-2026-11-24/original-actions-artifact.zip) and [offline verification instructions](evidence/graphwalks/openai-first-generation-2026-11-24/README.md). Its disclosed final answer was rescored from the pinned reference. Full-answer extraction, provider execution and invoices are not independently authenticated. The separate [16-task campaign](docs/OPENAI_CAMPAIGN.md#observed-results) completed eight generations: seven disclosed scores were independently recomputed as F1 1.0; the recorded parser failure (F1 0) is withheld from rescoring. Eight longer tasks were blocked. [Original campaign archive](evidence/graphwalks/openai-campaign-paid-evidence-2026-11-24.zip). No score is reported for the entire 16-task cohort.
 
@@ -75,3 +77,5 @@ python -m unittest discover -s tests -v
 See the [development guide](docs/DEVELOPMENT.md) for integration tests, website testing and automation scope. The project is pre-release; package installation currently uses GitHub. The [roadmap](docs/ROADMAP.md) separates implemented features from planned work.
 
 MIT-licensed code. External benchmarks, models and evaluators retain their own licenses and access conditions. See [security and responsible disclosure](SECURITY.md).
+
+[![Tests](https://github.com/fraware/model-claim-replay/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fraware/model-claim-replay/actions/workflows/ci.yml) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-555555)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
