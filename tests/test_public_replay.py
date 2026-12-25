@@ -1,8 +1,11 @@
 """Reproduce the published aggregates and reject altered public evidence."""
+import io
 import tempfile
+from contextlib import redirect_stdout
 import unittest
 from pathlib import Path
 
+from model_claim_replay.cli import main
 from model_claim_replay.core import ReplayError
 from model_claim_replay.public_replay import score_line, verify_report
 
@@ -10,6 +13,14 @@ REPORT = Path(__file__).resolve().parents[1] / "website/replay.json"
 
 
 class PublicReplayTest(unittest.TestCase):
+    def test_inspect_distinguishes_raw_dataset_from_text_tasks(self):
+        manifest = REPORT.parents[1] / "claims/sklearn-digits-svc.json"
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(["inspect", str(manifest)]), 0)
+        self.assertIn("Raw feature and label digest", output.getvalue())
+        self.assertNotIn("execution blocked", output.getvalue())
+
     def test_scopes(self):
         result = verify_report(REPORT)
         self.assertEqual((result["digits_correct"], result["digits_total"]), (871, 899))

@@ -270,7 +270,12 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(f"{claim['title']}\nClaim: {claim['id']} ({claim['kind']})\nPublished score: {100*claim['reported_score']:.1f}%")
                 print(f"Source: {claim['source']['url']}\nProtocol: {claim['protocol']['mode']}")
-                print(f"Dataset pinned: {'yes' if claim['benchmark'].get('sha256') else 'NO — execution blocked'}")
+                raw_digest = claim["benchmark"].get("raw_uint8_features_then_labels_sha256")
+                if raw_digest and claim["protocol"]["mode"] == "external":
+                    print(f"Raw feature and label digest (SHA-256): {raw_digest}")
+                    print("Use the external training recipe. The portable text runner does not apply.")
+                else:
+                    print(f"Dataset pinned: {'yes' if claim['benchmark'].get('sha256') else 'NO — execution blocked'}")
                 print("Status: no reproduction evidence is implied by this manifest")
         elif args.command in ("evaluate", "run"):
             claim = load_claim(args.claim)
