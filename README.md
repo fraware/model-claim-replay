@@ -48,7 +48,7 @@ The GPT-6.2 Sol result has an [original execution archive](evidence/graphwalks/o
 
 Recompute the disclosed scores offline from a repository checkout: `python -m pip install -e .` followed by `python scripts/verify_archived_evidence.py`. [Pinned source archive and verification scope](evidence/graphwalks/REFERENCE_INDEX.md).
 
-**No publisher aggregate has been reproduced.** The candidate data, model and protocol are insufficient to claim replication of Google's 95.2% Gemini score. Neither OpenAI diagnostic estimates population accuracy.
+**No vendor LLM aggregate has been reproduced.** The candidate data, model and protocol are insufficient to claim replication of Google's 95.2% Gemini score. Neither OpenAI diagnostic estimates population accuracy.
 
 ## What you get
 
