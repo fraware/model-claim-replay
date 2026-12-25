@@ -1,6 +1,8 @@
 # Documentation
 
 [Project README](../README.md) · [Live site](https://fraware.github.io/model-claim-replay/)
+[Reproduce the scores](REPLAY.md) · [Audit and competitive review](AUDIT-2026-12.md) · [v0.2.0 alpha](RELEASE.md)
+
 
 Start with the guide that matches your objective. Current user guides are separate from experimental protocols and maintainer records.
 

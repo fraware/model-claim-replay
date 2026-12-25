@@ -11,6 +11,7 @@ NODE24_VERSIONS = {
     "checkout": "v7",
     "setup-python": "v7",
     "upload-artifact": "v7",
+    "download-artifact": "v7",
     "configure-pages": "v6",
     "upload-pages-artifact": "v5",
     "deploy-pages": "v5",

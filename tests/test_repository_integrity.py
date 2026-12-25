@@ -24,6 +24,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
         self.assertEqual(locs, [
             "https://fraware.github.io/model-claim-replay/",
             "https://fraware.github.io/model-claim-replay/graphwalks.html",
+            "https://fraware.github.io/model-claim-replay/replay.html",
         ])
         self.assertTrue((ROOT / "website" / "graphwalks.html").is_file())
 

@@ -1,0 +1,59 @@
+name: Reproduce and qualify v0.2.0
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v0.2.0.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[reproduce]' 'build>=1.2,<2'
+      - run: python -m unittest discover -s tests
+      - run: python scripts/reproduce_scores.py
+      - run: python scripts/check_release_package.py --out dist --revision "$GITHUB_SHA"
+      - name: Record distribution hashes
+        run: |
+          cp website/replay.json dist/
+          cd dist
+          sha256sum model_claim_replay-0.2.0-py3-none-any.whl model_claim_replay-0.2.0.tar.gz replay.json > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: replay-v0.2.0-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: qualify
+    if: github.repository == 'fraware/model-claim-replay' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: replay-v0.2.0-${{ github.run_id }}
+          path: release
+      - name: Publish only a new tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum -c SHA256SUMS)
+          tags=$(git ls-remote --tags origin refs/tags/v0.2.0)
+          test -z "$tags"
+          gh release create v0.2.0 release/*.whl release/*.tar.gz release/replay.json release/SHA256SUMS \
+            --target "$GITHUB_SHA" --title "Model Claim Replay v0.2.0 (alpha)" \
+            --notes-file docs/RELEASE.md --prerelease

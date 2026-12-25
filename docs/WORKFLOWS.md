@@ -7,6 +7,7 @@ CI and site deployment are ordinary development operations. Provider metadata an
 | Workflow | Role and lifecycle |
 |---|---|
 | [ci.yml](../.github/workflows/ci.yml) | Active: push/PR tests, packaged demo, browser and mock integrations. |
+| [release-v0.2.0.yml](../.github/workflows/release-v0.2.0.yml) | Rebuild scores and test the package on pull requests. A qualifying main push changing this workflow publishes the new GitHub alpha once. |
 | [pages.yml](../.github/workflows/pages.yml) | Active: static site deployment. |
 | [provider-readiness.yml](../.github/workflows/provider-readiness.yml) | Active: main-only OpenAI model metadata probe. |
 | [graphwalks-data-audit.yml](../.github/workflows/graphwalks-data-audit.yml) | Source audit: pinned dataset and reference index. |

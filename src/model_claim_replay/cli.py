@@ -150,6 +150,8 @@ def build_parser() -> argparse.ArgumentParser:
     """Create the stable v0.1 CLI parser."""
     p = argparse.ArgumentParser(prog="claim-replay", description="Source-anchored AI model claim experiments")
     sub = p.add_subparsers(dest="command", required=True)
+    public = sub.add_parser("verify-public", help="Rescore the pinned public replay report offline")
+    public.add_argument("report", type=Path)
     demo = sub.add_parser("demo", help="Generate a full offline synthetic evidence report with no credentials")
     demo.add_argument("--out", type=Path, default=Path(".runs/demo"),
                       help="New directory for the full evidence exercise (default: .runs/demo)")
@@ -248,7 +250,10 @@ def main(argv: list[str] | None = None) -> int:
     """Run CLI, emitting actionable errors and nonzero exit status on failure."""
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "demo":
+        if args.command == "verify-public":
+            from .public_replay import verify_report
+            print(json.dumps(verify_report(args.report), indent=2))
+        elif args.command == "demo":
             from .demo import generate_offline_demo
             summary = generate_offline_demo(args.out)
             print(f"Synthetic evidence verified: {summary['successes']}/{summary['assessed']} exact matches")
@@ -265,7 +270,12 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(f"{claim['title']}\nClaim: {claim['id']} ({claim['kind']})\nPublished score: {100*claim['reported_score']:.1f}%")
                 print(f"Source: {claim['source']['url']}\nProtocol: {claim['protocol']['mode']}")
-                print(f"Dataset pinned: {'yes' if claim['benchmark'].get('sha256') else 'NO — execution blocked'}")
+                raw_digest = claim["benchmark"].get("raw_uint8_features_then_labels_sha256")
+                if raw_digest and claim["protocol"]["mode"] == "external":
+                    print(f"Raw feature and label digest (SHA-256): {raw_digest}")
+                    print("Use the external training recipe. The portable text runner does not apply.")
+                else:
+                    print(f"Dataset pinned: {'yes' if claim['benchmark'].get('sha256') else 'NO — execution blocked'}")
                 print("Status: no reproduction evidence is implied by this manifest")
         elif args.command in ("evaluate", "run"):
             claim = load_claim(args.claim)

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "id": "sklearn-digits-svc",
+  "title": "Handwritten digits classification with SVC",
+  "kind": "published",
+  "reported_score": 0.97,
+  "source": {
+    "publisher": "scikit-learn",
+    "url": "https://scikit-learn.org/1.8/auto_examples/classification/plot_digits_classification.html",
+    "statement": "Displayed accuracy rounded to two decimal places. The full confusion matrix is the reproduction target."
+  },
+  "model": {"name": "SVC(gamma=0.001)", "provider": "scikit-learn 1.8.0"},
+  "benchmark": {
+    "name": "Digits",
+    "version": "load_digits in scikit-learn 1.8.0",
+    "expected_tasks": 899,
+    "dataset": null,
+    "sha256": null,
+    "raw_uint8_features_then_labels_sha256": "87ff0c9e40dc7e2c0e34e7257799c2e3f3aec1a016363bb11cad869ec428a826"
+  },
+  "protocol": {
+    "mode": "external",
+    "scoring": "accuracy",
+    "normalization": "none",
+    "train": [0,898],
+    "test": [898,1797],
+    "indexing": "zero-based half-open",
+    "reference_confusion_matrix": [
+      [87,0,0,0,1,0,0,0,0,0],
+      [0,88,1,0,0,0,0,0,1,1],
+      [0,0,85,1,0,0,0,0,0,0],
+      [0,0,0,79,0,3,0,4,5,0],
+      [0,0,0,0,88,0,0,0,0,4],
+      [0,0,0,0,0,88,1,0,0,2],
+      [0,1,0,0,0,0,90,0,0,0],
+      [0,0,0,0,0,1,0,88,0,0],
+      [0,0,0,0,0,0,0,0,88,0],
+      [0,0,0,1,0,1,0,0,0,90]
+    ]
+  },
+  "limitations": ["The publisher reports aggregate cells. Per-example predictions here come from our retraining run."]
+}
