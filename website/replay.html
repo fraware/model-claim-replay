@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay classifier and campaign evidence · Model Claim Replay</title>
+<meta name="description" content="Recompute a handwritten-digit classifier’s accuracy and seven disclosed GraphWalks scores locally. Inspect errors and exclusions.">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="replay.css">
+<script defer src="replay.js"></script>
+</head>
+<body>
+<main>
+<header><a class="brand" href="./">Model Claim Replay</a><a href="https://github.com/fraware/model-claim-replay/blob/main/docs/REPLAY.md">Methods &amp; source</a></header>
+<h1>What survives a replay?</h1>
+<p id="status" role="status">Checking the evidence file…</p>
+<noscript>Enable JavaScript or run the offline verifier in the linked methods.</noscript>
+<div hidden id="results">
+<nav aria-label="Investigation"><a href="#digits">Handwritten digits</a><a href="#graphwalks">GraphWalks</a></nav>
+<section id="digits">
+<h2 id="accuracy"></h2>
+<p>scikit-learn reports 0.97 accuracy. We retrained its support vector classifier. This browser rebuilds the matrix from our predictions and checks all 100 cells against the <a href="https://scikit-learn.org/1.8/auto_examples/classification/plot_digits_classification.html">published matrix</a>.</p>
+<div class="split">
+<div><h3>Actual ↓ &nbsp; Predicted →</h3><div id="matrix"></div></div>
+<aside><h3>Inspect an error</h3><p>Choose any populated cell. The diagonal counts correct predictions.</p>
+<div id="cell" aria-live="polite"></div><a id="share">Link to this cell</a></aside>
+</div>
+<p>Indices refer to the original dataset, starting at zero. Rows 0–897 trained the classifier. The publisher disclosed aggregate counts only.</p>
+</section>
+<section id="graphwalks" hidden>
+<h2 id="coverage"></h2>
+<p>GPT-6.2 Sol · GraphWalks BFS. The recorded mean F1 covers eight graded tasks. Seven final answers are public. The parser failure scored zero and its answer is withheld. Eight longer inputs were blocked. No full-cohort score exists.</p>
+<label for="filter">Show tasks</label>
+<select id="filter"><option value="all">All selected</option><option value="replayed">Rescored</option><option value="withheld">Withheld</option><option value="blocked">Blocked</option></select>
+<table><thead><tr><th>Task</th><th>Evidence</th><th>Recorded F1</th><th>Local F1</th></tr></thead><tbody id="tasks"></tbody></table>
+<p>Expand a rescored task to inspect its node lists. Scores use set F1. Two empty sets score 1. This checks disclosed answers only. Provider execution and extraction from full responses are unverified.</p>
+<a href="graphwalks.html#openai-campaign">Original campaign and limitations</a>
+</section>
+<footer><h3>Verify elsewhere</h3>
+<a href="replay.json" download="replay.json">Download both results and scoring inputs (JSON)</a>
+<p>Install Model Claim Replay v0.2.0 and run <code>claim-replay verify-public replay.json</code>. This checks the exact file and rescores it offline.</p>
+<small id="hash"></small></footer>
+</div>
+</main>
+</body></html>

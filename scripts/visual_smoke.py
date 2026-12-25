@@ -64,7 +64,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                     ("desktop", 1440, 900),
                     ("mobile", 390, 844),
                 ):
-                    for name in ("index", "graphwalks"):
+                    for name in ("index", "graphwalks", "replay"):
                         page = browser.new_page(
                             viewport={"width": width, "height": height},
                             reduced_motion="reduce",
@@ -99,7 +99,26 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                        for family, style in typography["headings"])
                             assert page.locator("h1 em, h2 em").count() == 0
 
-                            if name == "graphwalks":
+                            if name == "replay":
+                                page.locator("#results").wait_for(state="visible", timeout=5000)
+                                assert "871 / 899" in page.locator("#accuracy").inner_text()
+                                page.locator('[data-cell="4"]').click()
+                                page.wait_for_selector('[data-cell="4"][aria-pressed=true]')
+                                assert page.locator("#share").get_attribute("href") == "#digits-4"
+                                page.locator('nav a[href="#graphwalks"]').click()
+                                page.wait_for_selector("#coverage")
+                                assert "0.875" in page.locator("#coverage").inner_text()
+                                for state, count in (("blocked", 8), ("withheld", 1), ("replayed", 7)):
+                                    page.select_option("#filter", state)
+                                    assert page.locator("#tasks tr:visible").count() == count
+                                page.route("**/replay.json", lambda route: route.fulfill(body="{}"))
+                                page.reload()
+                                page.get_by_text("Replay stopped.", exact=False).wait_for(timeout=5000)
+                                assert page.locator("#results").is_hidden()
+                                page.unroute("**/replay.json")
+                                page.goto(f"{origin}/replay.html?restore=1#digits-38")
+                                page.wait_for_selector('[data-cell="38"][aria-pressed=true]')
+                            elif name == "graphwalks":
                                 openai = page.locator("#openai-preflight")
                                 assert "255,598" in openai.inner_text()
                                 assert "355,124" in openai.inner_text()
@@ -189,7 +208,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                 assert page.locator('button.task-dot[aria-pressed="true"]').count() == 0
                             else:
                                 page.wait_for_function(
-                                    "document.querySelectorAll('.claim-row').length === 3"
+                                    "document.querySelectorAll('.claim-row').length === 4"
                                 )
                                 assert page.get_by_role("link", name="Open local checker").get_attribute("href") == "./check.html"
                                 assert page.get_by_role("link", name="Report a replay attempt").get_attribute("href") == "https://github.com/fraware/model-claim-replay/issues/new?template=developer-replay-feedback.yml"
@@ -232,7 +251,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                 page.locator(".claim-row").nth(1).click()
                                 assert page.locator("#claim-detail").is_visible()
                                 page.locator(".filter[data-filter='published']").click()
-                                assert page.locator(".claim-row").count() == 2
+                                assert page.locator(".claim-row").count() == 3
                                 page.locator(".filter[data-filter='all']").click()
 
                                 page.locator("#next-step").click()

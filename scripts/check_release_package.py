@@ -116,6 +116,7 @@ def verify_package(out: Path, revision: str) -> None:
         start = time.monotonic()
         run_command([str(python), "-m", "pip", "install", "--no-index", "--no-deps", str(wheel)], work, env)
         run_command([str(python), "-m", "pip", "check"], work, env)
+        run_command([str(cli), "verify-public", str(ROOT / "website/replay.json")], work, env)
         run_command([str(cli), "demo", "--out", "first-run"], work, env)
         run_command([str(cli), "verify", "first-run/run", "--claim", "first-run/claim.json",
                      "--tasks", "first-run/tasks.jsonl"], work, env)

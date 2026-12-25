@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-claim-replay"
-version = "0.1.0"
+version = "0.2.0"
 description = "Audit AI benchmark claims with pinned inputs and inspectable evidence."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,6 +20,7 @@ Documentation = "https://github.com/fraware/model-claim-replay/tree/main/docs"
 Issues = "https://github.com/fraware/model-claim-replay/issues"
 
 [project.optional-dependencies]
+reproduce = ["scikit-learn==1.8.0", "numpy==2.3.5", "scipy==1.17.0", "joblib==1.5.3", "threadpoolctl==3.6.0"]
 inspect = ["inspect-ai>=0.3.244"]
 graphwalks = ["pyarrow>=18,<30", "google-genai>=2.34,<3"]
 

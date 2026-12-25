@@ -1,8 +1,11 @@
 # Changelog
 
-The package currently reports version 0.1.0. The entries below describe repository development, not published release tags.
+## 0.2.0 · alpha
 
-## Unreleased
+- Reproduce the scikit-learn digits confusion matrix and rescore disclosed GraphWalks answers in the browser or with `claim-replay verify-public replay.json`.
+- Check changed evidence, rebuild the report from source and validate packaged verification in a clean environment.
+
+## Prior development
 
 ### 24 November 2026
 

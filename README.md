@@ -10,12 +10,20 @@
 
 Model Claim Replay connects a specific published AI evaluation claim to its source data, execution protocol, task-level results and reproducible scoring. It records what was measured, what was excluded, what the experiment cost to reserve, and where comparison with a publisher's result is blocked.
 
+## Which parts of a score reproduce?
+
+[Replay the actual predictions](https://fraware.github.io/model-claim-replay/replay.html) · [Rebuild the evidence](docs/REPLAY.md) · [Download v0.2.0](https://github.com/fraware/model-claim-replay/releases/tag/v0.2.0)
+
+We retrained the classifier in a published [scikit-learn example](https://scikit-learn.org/1.8/auto_examples/classification/plot_digits_classification.html). It classified 871 of 899 digits correctly and matched every cell of the published confusion matrix. [Inspect the five threes classified as eights](https://fraware.github.io/model-claim-replay/replay.html#digits-38).
+
+For the [GraphWalks campaign](https://fraware.github.io/model-claim-replay/replay.html#graphwalks), the evidence supports a narrower check. Replay seven disclosed answers and inspect why nine other selected tasks have no independently recomputed score. Neither vendor LLM claim has been reproduced.
+
 ## Run your first evidence replay
 
-Install from GitHub with Python 3.10+ and Git. The demo needs no API key, model calls or runtime dependencies.
+Install the alpha wheel with Python 3.10+ in a fresh virtual environment. The demo needs no API key, model calls or runtime dependencies.
 
 ```bash
-python -m pip install "git+https://github.com/fraware/model-claim-replay.git"
+python -m pip install https://github.com/fraware/model-claim-replay/releases/download/v0.2.0/model_claim_replay-0.2.0-py3-none-any.whl
 claim-replay demo
 ```
 
