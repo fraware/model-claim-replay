@@ -51,6 +51,19 @@ Run commands referring to `claims/` or `examples/` from the repository root. For
 
 ## Import an official Inspect AI evaluation log
 
+### Supported field contract (inspect-v1)
+
+| Input | Handling |
+|---|---|
+| Reader | Install the optional inspect-ai dependency (>=0.3.244). Its public reader determines readable log formats. The bundle schema is separate from the Inspect package version. |
+| Run | Require a successful chartography evaluation with a named model and 1–100,000 logged samples. Record the source file digest. Treat the logged revision, dataset and judge as declarations. |
+| Sample | Require a string or integer ID and an integer epoch from 1 to 10,000. Reject duplicate ID/epoch pairs. Report missing coverage against the reference grid of 100 tasks × 10 epochs. |
+| Score | Read golden_answer_scorer with one accuracy field. Accept numeric 0 or 1. NaN and missing scorer entries are unscored. Errors have their own status. Reject contradictory outcome metadata. |
+| Verification | Supplying the original log checks local consistency. The importer does not authenticate a scorer implementation, publisher cohort, judge identity or model deployment. |
+| Disclosure | Export pseudonymous task results. Retain private inputs, usage records, responses and judge traces in the original log under the evaluator’s control. The report makes no token or cost claim from these fields. |
+
+Unknown scorer versions have no equivalence guarantee. A matching name alone never establishes protocol parity. See the [implementation](../src/model_claim_replay/inspect_evidence.py) and [runtime checks](../tests/test_inspect_runtime.py).
+
 The new `import-inspect` command uses [Inspect's public Log API](https://inspect.aisi.org.uk/eval-logs.html) to read `.eval` or `.json` benchmark logs. Only a narrow Chartography score importer is implemented at present. The original benchmark scorer is **never replaced**, and no full dataset content is bundled.
 
 ```bash

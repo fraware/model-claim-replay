@@ -8,7 +8,7 @@
 
 [Live explorer](https://fraware.github.io/model-claim-replay/) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
 
-Model Claim Replay connects a specific published AI evaluation claim to its source data, execution protocol, task-level results and reproducible scoring. It records what was measured, what was excluded, what the experiment cost to reserve, and where comparison with a publisher's result is blocked.
+Check which parts of a published benchmark result you can reproduce. Trace the source data, inspect excluded tasks and recompute scores from disclosed answers.
 
 ## Same score, 114 different answers
 
@@ -39,7 +39,9 @@ The output directory must be new. For a second run use `claim-replay demo --out 
 
 ## Real evidence
 
-Our first investigation examines the public [GraphWalks](https://huggingface.co/datasets/openai/graphwalks) BFS candidate dataset in the context of Google's reported Gemini 4 Neon result.
+### Would the public GraphWalks prompts fit?
+
+**100 of 200 prompts exceeded Gemini 4 Neon’s reported input limit of 1,048,576 tokens.** We counted each prompt in the pinned public [GraphWalks](https://huggingface.co/datasets/openai/graphwalks) BFS candidate set using Google’s token-count endpoint. This check generated no answers. Google’s evaluation cohort is unpublished, leaving its reported 95.2% F1 unresolved. [Inspect token counts by source ID](https://fraware.github.io/model-claim-replay/graphwalks.html#provider) or [check a bundle’s file digests](https://fraware.github.io/model-claim-replay/check.html).
 
 | Experiment | Measured finding |
 |---|---|

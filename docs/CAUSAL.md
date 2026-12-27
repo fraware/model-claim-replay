@@ -33,6 +33,8 @@ Every quotient equals its published multiple_choice_grade at full stored precisi
 
 A direct comparison to the later task version failed at zero-based row 1. The [upstream correction](https://github.com/google/BIG-bench/commit/53b2fcfa4160b5c8c22e8b399dbf01f3bce2330c) changed a word in that row. The [historical task](https://github.com/google/BIG-bench/blob/f4a96afb2f431f0974db9b61f7bc9fc2304de08a/bigbench/benchmark_tasks/causal_judgment/task.json) matches every formatted input in all twelve zero-shot logs. Matching content does not establish the exact source checkout used for inference.
 
+[Gabriel Stanovsky reported the red-wire and hedgehog conflicts in BIG-Bench Hard in 2022](https://github.com/suzgunmirac/BIG-Bench-Hard/issues/3). Mirac Suzgun confirmed their upstream origin in 2023. The row indices below refer to the historical BIG-bench task.
+
 There are 188 distinct prompt strings. The pairs 166/167 and 182/184 have identical input bytes within each pair and opposing labels. The study comments are outside the prompt. Any deterministic binary function of the prompt alone must lose one point on each pair, giving a maximum of 188/190 for that class of predictors. Row-aware or stochastic policies are outside this bound. Each archived run supplies equal probability vectors within each pair. The official replay preserves all rows.
 
 ## Rebuild on Linux

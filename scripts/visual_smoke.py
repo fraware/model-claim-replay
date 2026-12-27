@@ -141,12 +141,27 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                 page.wait_for_selector("#comparison", timeout=7000)
                                 assert page.locator("#runs tr").count() == 12
                                 assert "114 different" in page.locator("#headline").inner_text()
-                                page.locator("#groups button").first.click()
+                                # Check keyboard navigation from the share link into the filter group.
+                                page.locator("#share").focus()
+                                page.keyboard.press("Tab")
+                                first_filter = page.locator("#groups button").first
+                                assert first_filter.evaluate("button => document.activeElement === button")
+                                page.keyboard.press("Enter")
+                                assert first_filter.get_attribute("aria-pressed") == "true"
                                 assert page.locator("#grid button:visible").count() == 38
                                 page.locator("[data-jump]").first.click()
                                 assert "167" in page.locator("#row").inner_text()
                                 page.select_option("#left", "128b")
                                 assert "100/190" in page.locator("#totals").inner_text()
+                                page.route("**/causal.json", lambda route: route.fulfill(body="{}"))
+                                page.reload()
+                                page.get_by_text("Replay stopped. File digest mismatch", exact=True).wait_for(
+                                    state="visible", timeout=7000
+                                )
+                                assert page.locator("#comparison").is_hidden()
+                                page.unroute("**/causal.json")
+                                page.reload()
+                                page.wait_for_selector("#comparison", timeout=7000)
                             elif name == "local":
                                 if label == "mobile":
                                     page.set_viewport_size({"width": 320, "height": 800})
