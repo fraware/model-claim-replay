@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "kind": "published",
+  "id": "big-g-8b-causal",
+  "title": "BIG-G 8b on causal judgment (zero-shot)",
+  "reported_score": 0.4789473684210526,
+  "model": {
+    "name": "BIG-G 8b",
+    "provider": "BIG-bench"
+  },
+  "source": {
+    "publisher": "BIG-bench",
+    "url": "https://raw.githubusercontent.com/google/BIG-bench/092b196c1f8f14a54bbc62f24759d43bde46dd3b/bigbench/benchmark_tasks/causal_judgment/results/scores_BIG-G_8b_T=0.json",
+    "sha256": "85886898861d0ac2195739b15b73f0112a076f5f6e2b589994a54b8046d0be76"
+  },
+  "benchmark": {
+    "name": "causal_judgment",
+    "version": "f4a96afb2f431f0974db9b61f7bc9fc2304de08a",
+    "expected_tasks": 190,
+    "sha256": "72dea28a03226a15a6081c7bef3599569887258a90e7db923e98a8232d5d7c29"
+  },
+  "protocol": {
+    "mode": "external",
+    "scoring": "multiple_choice_grade",
+    "shots": 0,
+    "temperature": 0,
+    "archive_sha256": "99b3c0b76c1d1d288f885d4ded33eca994e813039051df9196a4368a407789cc",
+    "revision": "092b196c1f8f14a54bbc62f24759d43bde46dd3b"
+  },
+  "limitations": [
+    "Archived conditional log probabilities rescored. No fresh model inference."
+  ]
+}

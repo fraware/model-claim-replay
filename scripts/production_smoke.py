@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 ORIGIN = "https://fraware.github.io/model-claim-replay/"
 ASSETS = (
+    "causal.html", "causal.css", "causal.js", "causal.json", "local.html", "local.js",
     "replay.html", "replay.json", "replay.css", "replay.js", "index.html", "graphwalks.html", "check.html",
     "base.css", "style.css", "app.js", "graphwalks.css", "graphwalks.js",
     "check.css", "check.js", "graphwalks-audit.json",
@@ -80,6 +81,7 @@ def run(site: Path, out: Path, revision: str) -> None:
                     ("graphwalks", "#openai-campaign"),
                     ("check", "#bundle-form"),
                     ("replay", "#results"),
+                    ("causal", "#comparison"), ("local", "#score"),
                 ):
                     page = browser.new_page(viewport={"width": width, "height": height})
                     errors: list[str] = []
