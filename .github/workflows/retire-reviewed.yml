@@ -1,0 +1,84 @@
+name: Retire 55 approved branches
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-reviewed.yml']
+permissions: {}
+jobs:
+  retire:
+    if: github.repository == 'fraware/model-claim-replay' && github.event.before == 'd87a82056883f7ff7f6c6889aba724efdee73d70' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Atomically retire only unchanged reviewed heads
+        shell: bash
+        run: |
+          set -euo pipefail
+          leases=()
+          deletions=()
+          while read -r sha ref; do
+            [[ "$ref" == refs/heads/* && "$ref" != refs/heads/main && "$sha" =~ ^[0-9a-f]{40}$ ]]
+            leases+=("--force-with-lease=$ref:$sha")
+            deletions+=(":$ref")
+          done <<'REVIEWED'
+          3780e954d9cead3909ac58d017b278e775636a8b refs/heads/design/ibm-plex-typography
+          e170faadf5cf71ce4ef07a9f64ace3ab87606dab refs/heads/design/technical-workbench
+          25eab808b2ed6590c3b0bb9500d6fab6ca778392 refs/heads/docs/campaign-results-and-hygiene
+          a3b5996c002fffe3a26f76a4dc8c170ec490a471 refs/heads/docs/repository-first-impression
+          f7c96731a4482373fea0c8e44017e0971689945d refs/heads/evidence/archive-completed-openai-campaign
+          8a90c23735ef3dd10f8d862b622f96516eab2b8d refs/heads/evidence/first-openai-model-result
+          5092aac9c6863e050a330a7542ceb2519847205e refs/heads/evidence/openai-independent-scoring
+          c485780a63a77c2417129d3c88ac0688d1b477f6 refs/heads/evidence/openai-live-preflight
+          e3b5ad895215538d5be8eefdae41c10ec9a3267f refs/heads/evidence/retain-pinned-source-index
+          95305b22fb9965406abf193a993e5743274e929d refs/heads/experiment/authorized-openai-campaign
+          63153ff2e2357c6dac159a191de6b058c2968e80 refs/heads/experiment/graphwalks-200-task-provider-feasibility
+          3847d5adf3695236c0db21698626b0424f663ce2 refs/heads/experiment/graphwalks-context-feasibility-scan
+          7cb7434b9265b889de9ad5ca2abcfefd38c39c72 refs/heads/experiment/graphwalks-live-token-count
+          4c21e354cf2d8b6c49b80a188846b5569c7eae45 refs/heads/experiment/openai-campaign-generation
+          e1819937b236e91936a1cc7ddaa9786accfc9344 refs/heads/experiment/openai-cohort-preflight
+          4d2e123dc6bdd34f6a8e7f633841ac43a870ba29 refs/heads/experiment/openai-first-generation
+          aed595b4f8f56ff4624188cf959350322e593144 refs/heads/feat/evidence-replay-02
+          1f5f882b48ffac84a890aca69d96dc5e5b2c4377 refs/heads/feat/graphwalks-200-provider-evidence
+          b5fc476a1b9cfe0dcc17ea147af97278421d1439 refs/heads/feat/provider-credential-readiness-openai-fallback
+          d280be5b4e85580cd196ca5f28174de6ae982b9b refs/heads/feature/graphwalks-standalone-evidence-report
+          2fa1a5457b06812c453cabd574d5ef0379050cc5 refs/heads/feature/offline-zero-setup-demo
+          247ace72f2c611f919cdc209c9011ce5627f628b refs/heads/feature/public-graphwalks-receipt-verifier
+          f5e7329129c14511f70f8cfe32409a53702d5ef4 refs/heads/fix/atomic-graphwalks-journal-and-preflight-parity
+          1cd133f6ed9ed5c2b733d06ad9d55c25dcd874ac refs/heads/fix/ci-cancel-superseded-tests
+          136d0b17065711abb36ca7203b8f9c0380583ef0 refs/heads/fix/graphwalks-prompt-commitment-verification
+          337dc08566390b536544e53cbc16351df083a73a refs/heads/fix/graphwalks-provider-limits-and-partial-run-audit
+          a90e5b3eb865328f8ea04bf433ce8c0e1da830b3 refs/heads/fix/graphwalks-provider-usage-budget-stop
+          1782ae684761e3c36bbc9f9e66063a3710f6f5e6 refs/heads/fix/graphwalks-public-cohort-identity
+          7ebcef04e3ac5d7b1386423d01c5555f94954485 refs/heads/fix/graphwalks-public-output-limit
+          6b178e75650fd172b58f80736cae4f1600e7fe79 refs/heads/fix/graphwalks-resume-lock-and-audit
+          417ca1ec23593e8799730725c512fe37ec932c54 refs/heads/fix/graphwalks-scan-artifact-directory-collision
+          a289760298e6b9452c82a3d2c332e07809950b4f refs/heads/fix/graphwalks-source-answer-counts
+          9c191baf323d922f94745a8f610429d0ff383155 refs/heads/fix/graphwalks-stop-on-uncertain-provider-outcome
+          1bbcd615bd75376b734f0c2d79436296b788b9e2 refs/heads/fix/manual-gemini-credential-selection
+          4446c192a59a23926f2ab4b49c235b6e49ad157d refs/heads/fix/node24-actions-workflow-upgrade
+          c186918144b6c6f16bbe308c3e28364743c81cde refs/heads/fix/openai-diagnostic-dispatch
+          4fe823016675b1b39cc9a077170c5323cb228314 refs/heads/fix/paid-workflow-no-reused-approval
+          b6df64b2e69326034ac64b0820f2aa90ddc232c5 refs/heads/fix/real-browser-website-smoke
+          27b73942904717632042e76306e27640271dd290 refs/heads/hygiene/complete-research-source-distribution
+          270d0f3423c8162312408fc4b818319018204378 refs/heads/hygiene/coordinated-actions-v7
+          fd55378087d06c9ffb69cafcd20ddb363075e28f refs/heads/hygiene/cross-platform-release-candidate
+          56e2d49708d67709c37d05f0ebd5774f6207a56b refs/heads/hygiene/dependency-audit
+          e8a8f66482260648cc7c794f6862ac2b6ed68015 refs/heads/hygiene/independent-reviewer-kit
+          434be848aa79b8639bbd5a0a786eb4eca99f76f0 refs/heads/hygiene/publish-completed-campaign
+          a6fc38f755b2667fb7f370efd46b54cf9ca1f814 refs/heads/hygiene/verify-live-deployment
+          3d7c0bfe62142d4c209d720b0fba0a0e29e2ee6b refs/heads/launch/evidence-and-user-validation
+          51e52eb9e657bd5cff6a3856d847434b317e7d79 refs/heads/product/evidence-figure
+          bfd9e47ff51dfa56f5dd20411a83459512a5ef85 refs/heads/product/lead-with-measured-evidence
+          0efef0f049e87b49a54be9b70381a062881d5f7c refs/heads/product/local-evidence-check
+          8ac1ae31dcbd805bd511ec59e57c8e9945433a6c refs/heads/product/shareable-task-evidence
+          1dde72e77e621172feb23d8f4c64585d27af1ba3 refs/heads/providers/openai-default
+          2ae806da1228dc4473a1d194cd496dd362cb7251 refs/heads/staging/retain-v0-1-0-release-draft
+          4e8a00e7d09185d82037bf52e0569ba7a2b31962 refs/heads/validation/openai-live-preflight
+          9d3b9994677d60e26a0d15e30e3d5130ebbd77cc refs/heads/verification/openai-campaign-journal
+          9ca84a5ec313394d12fc73538589b37f7ba9e82f refs/heads/docs/first-visit-20261224
+          REVIEWED
+          [[ ${#deletions[@]} -eq 55 ]]
+          git push --atomic "${leases[@]}" origin "${deletions[@]}"
