@@ -49,6 +49,11 @@ def exercise_local(page):
         page.get_by_text("Replay stopped.", exact=False).wait_for(timeout=4000)
         assert page.locator("#report").is_hidden()
     assert not [url for url in requests if url.startswith("http")], requests
+    load("responses", [])
+    page.click("#score")
+    page.wait_for_selector("#report")
+    assert "No graded" in page.inner_text("#summary")
+    assert "Full accuracy unavailable" in page.inner_text("#coverage")
     page.click("#reset")
 
 
@@ -143,6 +148,8 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                 page.select_option("#left", "128b")
                                 assert "100/190" in page.locator("#totals").inner_text()
                             elif name == "local":
+                                if label == "mobile":
+                                    page.set_viewport_size({"width": 320, "height": 800})
                                 exercise_local(page)
                             elif name == "replay":
                                 page.locator("#results").wait_for(state="visible", timeout=5000)
