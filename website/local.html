@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score local responses · Model Claim Replay</title>
+<link rel="preload" href="fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="replay.css"><link rel="stylesheet" href="causal.css">
+<script defer src="local.js"></script></head>
+<body><main>
+<header><a class="brand" href="./">Model Claim Replay</a><a href="causal.html">Download example files</a></header>
+<h1>Score your own responses</h1>
+<p>Choose two UTF-8 JSON Lines files. Each line contains a pair of strings. IDs match exactly, in any order. Processing stays in this tab. The page makes no uploads.</p>
+<div class="split">
+<section><h3><label for="key">1 · Reference file</label></h3><p>Include every intended task once.<br><code>["task-01","Paris"]</code></p><input type="file" id="key"></section>
+<section><h3><label for="responses">2 · Response file</label></h3><p>Include one answer per attempted task.<br><code>["task-01","paris"]</code></p><input type="file" id="responses"></section>
+</div>
+<p>Scoring uses exact string equality, including case, whitespace and punctuation. Missing IDs stay ungraded. Empty responses count as attempted. Unknown or repeated IDs stop the replay. Limits per file are 5 MiB and 10,000 rows.</p>
+<button id="score">Recompute exact matches</button> <button id="reset">Clear</button>
+<p role="status" id="message"></p>
+<section hidden id="report">
+<h2 id="summary"></h2><p id="coverage"></p>
+<a id="export" download="exact-match-report.json">Download aggregate report</a>
+<p>The report includes file digests and counts. Keep both inputs for independent verification. File hashes link identical files across reports.</p>
+<label for="filter">Inspect</label>
+<select id="filter"><option value="all">All rows</option><option value="incorrect">Incorrect</option><option value="missing">Missing</option><option value="correct">Correct</option></select>
+<table><thead><tr><th>Task ID</th><th>Expected</th><th>Response</th><th>Outcome</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="prev">Previous</button> <span id="page"></span> <button id="next">Next</button>
+</section>
+<footer>Try the two files from the <a href="causal.html">public comparison</a>, then <a href="https://github.com/fraware/model-claim-replay/issues/35">report a session</a> using public examples only.</footer>
+</main></body></html>

@@ -19,6 +19,44 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+def exercise_local(page):
+    """Check ID joins, coverage, export, stale-result rejection and no uploads."""
+    import json
+
+    page.evaluate("""async () => { await document.fonts.load('700 16px "IBM Plex Sans"'); }""")
+    requests = []
+    page.on("request", lambda r: requests.append(r.url))
+
+    def load(field, rows):
+        data = b"".join((json.dumps(row) + "\n").encode() for row in rows)
+        page.locator("#" + field).set_input_files(
+            {"name": "test.jsonl", "mimeType": "application/x-ndjson", "buffer": data})
+
+    load("key", [["a", "One"], ["b", "two"], ["c", "三"]])
+    load("responses", [["b", "Two"], ["a", "One"]])
+    page.click("#score")
+    page.wait_for_selector("#report")
+    assert "1 / 2" in page.inner_text("#summary")
+    assert "1 missing" in page.inner_text("#coverage")
+    with page.expect_download() as download:
+        page.click("#export")
+    report = json.loads(download.value.path().read_bytes())
+    assert report["full_accuracy"] is None and report["graded_accuracy"] == 0.5
+    for invalid in ([["a", "One"], ["a", "One"]], [["unknown", "bad"]], [["bad"]]):
+        load("responses", invalid)
+        assert page.locator("#report").is_hidden()
+        page.click("#score")
+        page.get_by_text("Replay stopped.", exact=False).wait_for(timeout=4000)
+        assert page.locator("#report").is_hidden()
+    assert not [url for url in requests if url.startswith("http")], requests
+    load("responses", [])
+    page.click("#score")
+    page.wait_for_selector("#report")
+    assert "No graded" in page.inner_text("#summary")
+    assert "Full accuracy unavailable" in page.inner_text("#coverage")
+    page.click("#reset")
+
+
 class _QuietFileHandler(SimpleHTTPRequestHandler):
     """Serve local test assets without polluting CI logs with access lines."""
 
@@ -64,7 +102,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                     ("desktop", 1440, 900),
                     ("mobile", 390, 844),
                 ):
-                    for name in ("index", "graphwalks", "replay"):
+                    for name in ("index", "graphwalks", "replay", "causal", "local"):
                         page = browser.new_page(
                             viewport={"width": width, "height": height},
                             reduced_motion="reduce",
@@ -99,7 +137,21 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                        for family, style in typography["headings"])
                             assert page.locator("h1 em, h2 em").count() == 0
 
-                            if name == "replay":
+                            if name == "causal":
+                                page.wait_for_selector("#comparison", timeout=7000)
+                                assert page.locator("#runs tr").count() == 12
+                                assert "114 different" in page.locator("#headline").inner_text()
+                                page.locator("#groups button").first.click()
+                                assert page.locator("#grid button:visible").count() == 38
+                                page.locator("[data-jump]").first.click()
+                                assert "167" in page.locator("#row").inner_text()
+                                page.select_option("#left", "128b")
+                                assert "100/190" in page.locator("#totals").inner_text()
+                            elif name == "local":
+                                if label == "mobile":
+                                    page.set_viewport_size({"width": 320, "height": 800})
+                                exercise_local(page)
+                            elif name == "replay":
                                 page.locator("#results").wait_for(state="visible", timeout=5000)
                                 assert "871 / 899" in page.locator("#accuracy").inner_text()
                                 page.locator('[data-cell="4"]').click()
@@ -208,7 +260,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                 assert page.locator('button.task-dot[aria-pressed="true"]').count() == 0
                             else:
                                 page.wait_for_function(
-                                    "document.querySelectorAll('.claim-row').length === 4"
+                                    "document.querySelectorAll('.claim-row').length === 16"
                                 )
                                 assert page.get_by_role("link", name="Open local checker").get_attribute("href") == "./check.html"
                                 assert page.get_by_role("link", name="Report a replay attempt").get_attribute("href") == "https://github.com/fraware/model-claim-replay/issues/new?template=developer-replay-feedback.yml"
@@ -251,7 +303,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                 page.locator(".claim-row").nth(1).click()
                                 assert page.locator("#claim-detail").is_visible()
                                 page.locator(".filter[data-filter='published']").click()
-                                assert page.locator(".claim-row").count() == 3
+                                assert page.locator(".claim-row").count() == 15
                                 page.locator(".filter[data-filter='all']").click()
 
                                 page.locator("#next-step").click()

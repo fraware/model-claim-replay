@@ -54,7 +54,7 @@ class DocumentationHygieneTests(unittest.TestCase):
         readme = (ROOT/"README.md").read_bytes()
         self.assertLess(len(readme), 8000)
         self.assertIn(b"claim-replay demo", readme)
-        self.assertIn(b"No vendor LLM aggregate has been reproduced", readme)
+        self.assertIn(b"Neither the Gemini nor the Claude claim has been reproduced", readme)
 
 
 if __name__ == "__main__":

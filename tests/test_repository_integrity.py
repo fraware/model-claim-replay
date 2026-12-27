@@ -25,6 +25,8 @@ class RepositoryIntegrityTests(unittest.TestCase):
             "https://fraware.github.io/model-claim-replay/",
             "https://fraware.github.io/model-claim-replay/graphwalks.html",
             "https://fraware.github.io/model-claim-replay/replay.html",
+            "https://fraware.github.io/model-claim-replay/causal.html",
+            "https://fraware.github.io/model-claim-replay/local.html",
         ])
         self.assertTrue((ROOT / "website" / "graphwalks.html").is_file())
 

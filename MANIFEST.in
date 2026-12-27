@@ -4,7 +4,7 @@ recursive-include .github *.yml *.md
 recursive-include claims *.json
 recursive-include docs *.md
 recursive-include examples *.jsonl
-recursive-include scripts *.py
+recursive-include scripts *.py *.json
 recursive-include tests *.py
 recursive-include website *.html *.css *.js *.json *.svg *.xml *.txt *.woff2
 # Explicit historical public evidence allowlist. Never include local journals.

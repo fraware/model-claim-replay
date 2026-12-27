@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same score, 114 different answers · Model Claim Replay</title>
+<meta name="description" content="Recompute 12 historical BIG-G scores from 2,280 logged choice pairs. Inspect the disagreements and conflicting keys.">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="replay.css"><link rel="stylesheet" href="causal.css">
+<script defer src="causal.js"></script></head>
+<body><main>
+<header><a class="brand" href="./">Model Claim Replay</a><a href="local.html">Check your files</a><a href="https://github.com/fraware/model-claim-replay/blob/main/docs/CAUSAL.md">Methods &amp; sources</a></header>
+<p class="intro">BIG-bench &nbsp; / &nbsp; Causal judgment &nbsp; / &nbsp; Zero-shot</p>
+<h1 id="headline">Same score, 114 different answers</h1>
+<p id="status" role="status">Verifying the public evidence…</p>
+<noscript>Enable JavaScript or follow the linked Python reconstruction instructions.</noscript>
+<section id="comparison" hidden>
+<div class="pair"><label>First model <select id="left"></select></label><label>Second model <select id="right"></select></label><a id="share">Link to this pair</a></div>
+<p id="totals" aria-live="polite"></p>
+<div id="groups" aria-label="Filter task outcomes" role="group"></div>
+<div id="grid" role="group" aria-label="Select a zero-based task row"></div>
+<section id="inspection" aria-live="polite">
+<h3 id="row"></h3><div id="values"></div><small id="prompt"></small>
+</section>
+<h2>Two prompts, four rows</h2>
+<p>Rows <button data-jump="166">166 and 167</button> share a prompt and have opposite labels. The same holds for <button data-jump="182">182 and 184</button>. Every run scores one point per pair. The official denominator keeps all 190 rows.</p>
+<p>Four of 66 model pairs tied. They disagreed on 54 to 136 rows. The 50% example was selected retrospectively. <a href="https://github.com/fraware/model-claim-replay/blob/main/docs/CAUSAL.md#scope-and-selection">Compare every tie</a>.</p>
+<h2>All twelve published scores</h2>
+<p>Each row links to the publisher’s score file. Local scoring selects the larger conditional log probability. No new generations were made.</p>
+<table><thead><tr><th>BIG-G</th><th>Yes choices</th><th>Correct</th><th>Published</th><th>Replayed</th></tr></thead><tbody id="runs"></tbody></table>
+<footer><h3>Repeat the comparison</h3>
+<p><a href="causal.json" download>All choice scores and prompt hashes</a> · <a id="key" download="references.jsonl">Reference file</a> · <a id="pred" download="predictions.jsonl">First model answers</a></p>
+<p>Try the last two files in the <a href="local.html">local scorer</a>. <a href="https://github.com/fraware/model-claim-replay/blob/main/docs/PILOT.md">Join the independent pilot</a>.</p>
+<small>Source · BIG-bench, Srivastava et al. (2022). Derived scores and labels. Task text omitted. See methods for revision history and attribution.</small></footer>
+</section></main></body></html>
