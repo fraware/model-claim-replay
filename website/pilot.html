@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>First replay · Model Claim Replay</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="replay.css"><link rel="stylesheet" href="pilot.css">
+<script defer src="pilot.js"></script></head>
+<body><main>
+<header><span class="brand">Model Claim Replay</span><span>Browser pilot · 01</span></header>
+<h1>Try your first replay</h1>
+<p>Compare two archived model runs and check a score yourself. Set aside ten minutes. Use a desktop browser, a plain-text editor and the public example files only.</p>
+<noscript>Enable JavaScript for the timer or record your attempt manually using the <a href="https://github.com/fraware/model-claim-replay/issues/35">pilot instructions</a>.</noscript>
+<section id="intro">
+<p>Keep this tab open. This page keeps notes in memory. Download a copy before closing. Reloading discards this session. Please record your first attempt before asking for help. If you get stuck, stop and describe where.</p>
+<button id="start" disabled>Start timer</button>
+</section>
+<section id="attempt" hidden>
+<div class="bar"><strong id="clock" role="timer">00:00</strong><button id="stop">Stop timer</button></div>
+<p id="notice" role="status"></p>
+<ol>
+<li><a href="causal.html" target="_blank" rel="noopener noreferrer">Open comparison in a new tab</a>. Keep the default pair. Record both model names, scores and the number of different answers.</li>
+<li>Download “Reference file” and “First model answers”. Score them in the <a href="local.html" target="_blank" rel="noopener noreferrer">local scorer in a new tab</a>. Record the result and explain the denominator.</li>
+<li>Delete the first complete line from a copy of the answers file. Keep the references unchanged. Score again. Stop the timer and explain what changed.</li>
+</ol>
+<div id="notes">
+<label>Comparison<textarea autocomplete="off" spellcheck="false" id="comparison" maxlength="1200"></textarea></label>
+<label>Original score and denominator<textarea autocomplete="off" spellcheck="false" id="original" maxlength="1200"></textarea></label>
+<label>Edited score and interpretation<textarea autocomplete="off" spellcheck="false" id="edited" maxlength="1200"></textarea></label>
+</div>
+</section>
+<section id="review" hidden>
+<h2 tabindex="-1" id="heading">Review your attempt</h2>
+<p id="duration"></p>
+<label>Last step reached<select id="stage">
+<option value="">Choose one</option><option value="comparison">Stopped at comparison</option>
+<option value="scoring">Stopped at first score</option><option value="edit">Stopped at edited score</option>
+<option value="finished">Finished all three steps</option></select></label>
+<label>First confusing step or blocker<textarea autocomplete="off" spellcheck="false" id="barrier" maxlength="1200"></textarea></label>
+<label>Browser, OS and revision if known<textarea autocomplete="off" spellcheck="false" id="environment" maxlength="400"></textarea></label>
+<label>Prior exposure, project affiliation and any assistance<textarea autocomplete="off" spellcheck="false" id="context" maxlength="800"></textarea></label>
+<label>Where would this help, or why would you skip it?<textarea autocomplete="off" spellcheck="false" id="use" maxlength="800"></textarea></label>
+<p>Include public observations only. Remove identifying details, credentials and private data. The file includes these notes, the date and elapsed time. No results are sent automatically.</p>
+<button id="save">Download session JSON</button>
+<p id="message" role="status"></p>
+<p>Review the file before sharing it privately with your inviter. If you prefer to post a public report, use <a href="https://github.com/fraware/model-claim-replay/issues/35" target="_blank" rel="noopener noreferrer">issue 35</a>. Your GitHub identity will be visible there. Submit once.</p>
+</section>
+<footer>First-attempt usability study · Separate from installation testing and scientific replication.</footer>
+</main></body></html>

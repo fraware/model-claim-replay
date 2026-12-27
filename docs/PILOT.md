@@ -1,16 +1,18 @@
 # Independent replay pilot and launch plan
 
-[Start the public replay](https://fraware.github.io/model-claim-replay/causal.html) · [Report a session](https://github.com/fraware/model-claim-replay/issues/35) · [Methods](CAUSAL.md)
+[Start the timed pilot](https://fraware.github.io/model-claim-replay/pilot.html) · [Report a session](https://github.com/fraware/model-claim-replay/issues/35) · [Methods](CAUSAL.md)
 
 ## Five independent sessions
 
 Recruit five distinct external developers or evaluation researchers. Invite two harness maintainers, two model evaluators and one developer new to evaluation. Keep roles as recruitment goals. Include failures, avoid coaching before recording the first attempt and count one session per person. Exclude maintainers, bots, repeat runs and CI. A submitted session is self-reported unless witnessed. Do not equate these sessions with independent scientific replication.
 
+Send participants the timed pilot link directly. Keep the task page separate from the results below. The ten-minute reminder does not stop the clock. Accept an early stop at any step. The exported JSON is editable self-report data and has no proof of identity or execution. Ask permission before publishing private feedback. Record a manual attempt with the template below if the page fails.
+
 1. Start a timer before opening the public replay. Report the two models’ scores and how many answers differ.
 2. Download the reference and first-model response files. Score them in the [local tool](https://fraware.github.io/model-claim-replay/local.html). Explain which denominator was used.
-3. Remove one response from a copy, rescore, and describe the difference. Stop the timer. Record any barrier even if the run failed.
+3. Remove the first complete response line from a copy, rescore, and describe the difference. Stop the timer. Record any barrier even if the run failed.
 4. If participating in the separate installation study, follow the [existing instructions](RELEASE_ACCEPTANCE.md). Record the installation time separately. Browser success does not count as an installation.
-5. Post the template below on issue 35. Do not include private prompts, credentials, data, or sensitive identifiers.
+5. Return the reviewed file privately to your inviter or post the template below on issue 35. Do not include private prompts, credentials, data, or sensitive identifiers.
 
 ```text
 Date, browser/OS and tested revision
@@ -25,7 +27,7 @@ One real evaluation where this would help, or why it would not
 
 ## Invitation draft
 
-I’m looking for five independent developers or evaluation researchers to try a short benchmark replay. You’ll compare two archived model runs and check what happens when one response is missing. No installation, account or model key is needed for the replay. Please record failures as well as successes. Instructions and reporting template at https://github.com/fraware/model-claim-replay/blob/main/docs/PILOT.md
+I’m looking for five independent developers or evaluation researchers to try a short benchmark replay. You’ll compare two archived model runs and check what happens when one response is missing. No installation, account or model key is needed for the replay. Please record failures as well as successes. Start at https://fraware.github.io/model-claim-replay/pilot.html
 
 ## Public launch sequence
 

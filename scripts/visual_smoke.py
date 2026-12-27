@@ -13,6 +13,7 @@ No external network service, model endpoint or paid inference is contacted.
 from __future__ import annotations
 
 import argparse
+import json
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -21,7 +22,6 @@ from pathlib import Path
 
 def exercise_local(page):
     """Check ID joins, coverage, export, stale-result rejection and no uploads."""
-    import json
 
     page.evaluate("""async () => { await document.fonts.load('700 16px "IBM Plex Sans"'); }""")
     requests = []
@@ -102,7 +102,7 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                     ("desktop", 1440, 900),
                     ("mobile", 390, 844),
                 ):
-                    for name in ("index", "graphwalks", "replay", "causal", "local"):
+                    for name in ("index", "graphwalks", "replay", "causal", "local", "pilot"):
                         page = browser.new_page(
                             viewport={"width": width, "height": height},
                             reduced_motion="reduce",
@@ -137,7 +137,33 @@ def run(site: Path, out: Path, browser_path: str | None = None) -> None:
                                        for family, style in typography["headings"])
                             assert page.locator("h1 em, h2 em").count() == 0
 
-                            if name == "causal":
+                            if name == "pilot":
+                                if label == "mobile":
+                                    page.set_viewport_size({"width": 320, "height": 800})
+                                requests = []
+                                page.on("request", lambda r: requests.append(r.url))
+                                assert page.locator("#review").is_hidden()
+                                page.locator("#start").press("Enter")
+                                assert page.locator("#attempt a").first.get_attribute("href") == "causal.html"
+                                assert page.locator("#attempt a").last.get_attribute("href") == "local.html"
+                                page.fill("#comparison", "Example <tag> & test")
+                                page.click("#stop")
+                                assert page.locator("#stop").is_disabled()
+                                page.click("#save")
+                                assert "Choose" in page.locator("#message").inner_text()
+                                stage = "finished" if label == "desktop" else "comparison"
+                                page.select_option("#stage", stage)
+                                with page.expect_download() as downloaded:
+                                    page.click("#save")
+                                report = json.loads(downloaded.value.path().read_text(encoding="utf-8"))
+                                assert report["schema"] == "browser-pilot-v1" and report["self_reported"] is True
+                                assert report["stage"] == stage and report["elapsed_seconds"] >= 0
+                                assert report["notes"]["comparison"] == "Example <tag> & test"
+                                assert not [url for url in requests if url.startswith(("http:", "https:"))], requests
+                                page.reload()
+                                assert page.locator("#intro").is_visible()
+                                assert page.locator("#comparison").input_value() == ""
+                            elif name == "causal":
                                 page.wait_for_selector("#comparison", timeout=7000)
                                 assert page.locator("#runs tr").count() == 12
                                 assert "114 different" in page.locator("#headline").inner_text()
