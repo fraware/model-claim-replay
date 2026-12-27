@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -33,6 +35,21 @@ jobs:
         run: |
           python scripts/provider_readiness.py \
             --out .runs/provider-readiness.json
+      - name: Explain a rejected credential without exposing response data
+        if: failure()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          receipt = Path(".runs/provider-readiness.json")
+          if receipt.is_file():
+              probe = json.loads(receipt.read_text(encoding="utf-8"))["openai"]
+              if probe.get("http_status") == 401:
+                  print("::error title=OpenAI authentication failed::HTTP 401. "
+                        "Update OPENAI_API_KEY under Settings > Secrets and variables > Actions, "
+                        "then rerun this metadata check. No generation was attempted.")
+          PY
       - name: Retain only key-free provider metadata receipt
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
